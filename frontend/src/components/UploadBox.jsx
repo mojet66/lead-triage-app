@@ -1,7 +1,8 @@
 import { useState } from "react";
-import axios from "axios";
+// import axios from "axios";
 import TopLeadsTable from "./TopLeadsTable";
 import DownloadButton from "./DownloadButton";
+import api from "../api";
 
 function UploadBox() {
   const [file, setFile] = useState(null);
@@ -18,10 +19,7 @@ function UploadBox() {
     try {
       setLoading(true);
 
-      const response = await axios.post(
-        "http://127.0.0.1:5000/upload",
-        formData,
-      );
+      const response = await api.post("/upload", formData);
 
       setSummary(response.data.summary);
       setTopLeads(response.data.top_leads);

@@ -1,6 +1,6 @@
 function DownloadButton() {
   const handleDownload = () => {
-    window.open("http://127.0.0.1:5000/download", "_blank");
+    window.open(`${import.meta.env.VITE_API_URL}/download`);
   };
 
   return (
